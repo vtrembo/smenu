@@ -1,0 +1,5 @@
+#!/bin/sh
+# Launch an application using smenu
+selected=$(smenu --launcher --center "$@")
+[ -z "$selected" ] && exit 0
+exec $selected

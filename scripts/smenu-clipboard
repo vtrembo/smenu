@@ -1,0 +1,6 @@
+#!/bin/sh
+selected=$(cliphist list | smenu --prompt "Clipboard " --at-cursor)
+[ -z "$selected" ] && exit 0
+printf '%s' "$selected" | cliphist decode | wl-copy
+sleep 0.08
+wtype -M ctrl v -m ctrl
